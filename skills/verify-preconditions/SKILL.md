@@ -7,7 +7,7 @@ description: Use BEFORE proposing, recommending, or executing any infra/cluster/
 
 ## The failure this prevents
 
-Proposing a plausible-looking operation whose hidden preconditions were never checked — "we have ~18 nodes" (but are they *eligible* for this workload?), "OVERWRITE is safe, config is null" (but the live object may be hand-tuned), "the schema supports that field" (inferred, not read). The operator then has to catch it in review, repeatedly. **The fix is not "review harder" — it's: prove the preconditions yourself, before proposing, so there is nothing left to catch.**
+Proposing a plausible-looking operation whose hidden preconditions were never checked — "we have ~N nodes" (but are they *eligible* for this workload?), "OVERWRITE is safe, config is null" (but the live object may be hand-tuned), "the schema supports that field" (inferred, not read). The operator then has to catch it in review, repeatedly. **The fix is not "review harder" — it's: prove the preconditions yourself, before proposing, so there is nothing left to catch.**
 
 ## The rule
 

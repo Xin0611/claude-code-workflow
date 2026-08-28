@@ -5,6 +5,6 @@ ed404106fcd8, installed 2026-08-28).
 Homepage: https://github.com/anthropics/claude-plugins-public/tree/main/plugins/pr-review-toolkit
 License:  Apache License 2.0 — see LICENSE in this directory.
 
-Included: commands/review-pr.md and the six agents/ it dispatches, README.md,
-LICENSE. Plugin packaging metadata is not. This is a reading snapshot; install
-the plugin from the marketplace (`/plugin`) to use it.
+Included: commands/review-pr.md and the six agents/ it dispatches, plus LICENSE.
+Plugin README and packaging metadata are not. This is a reading snapshot;
+install the plugin from the marketplace (`/plugin`) to use it.

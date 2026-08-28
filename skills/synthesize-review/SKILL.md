@@ -50,7 +50,7 @@ Walk the artifact (or the section reviews) for claims that conflict. The common 
 - **Direct contradiction** — §2 says credits are reserved synchronously; §6 says the reserve is write-behind. Both can't hold.
 - **Interface drift** — §3 defines an API returning `{balance, reserved}`; §8 consumes `{available}`. The contract changed and a consumer didn't follow.
 - **Terminology collision** — "commit" means the credit-commit phase in §4 and a git commit in §9; or two sections use the same name for different things, or different names for the same thing.
-- **Assumption mismatch** — §2 assumes single-tenant; §7's namespace-per-project design assumes multi-tenant.
+- **Assumption mismatch** — §2 assumes single-tenant; §7's isolation design assumes multi-tenant.
 
 For each, name both sites and state which (if either) you believe is right — calibrated, per `calibrate-critique` §3. If you don't know which is correct, say so; the value is in surfacing the conflict, not necessarily resolving it. Contradictions are document-defects regardless of how well-argued either section is on its own.
 

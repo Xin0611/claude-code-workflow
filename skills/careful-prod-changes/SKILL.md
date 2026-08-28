@@ -62,7 +62,7 @@ When a number or behavior doesn't fit the model, **STOP** — don't bridge with 
 - "4/27 attachments but hit the limit" → there's a hidden constraint (e.g., Nitro ENI+EBS combined)
 - "11 free IPs but Karpenter keeps failing" → subnet selection blindness
 - "Test passed but the docstring says X" → counterfactual: does the test actually exercise X?
-- "Only 12 pods on spot but the cluster shows 20 postgres-* pods on spot" → filter mismatch (`postgres-*` vs `postgres-0`)
+- "Only 12 pods on spot but the cluster shows 20 `app-*` pods on spot" → filter mismatch (`app-*` glob vs `app-0` exact)
 
 ## Red flags — STOP and re-check
 
@@ -109,18 +109,18 @@ If symptoms match a prior incident class:
 - `kubectl --dry-run=server` for K8s API validation (catches mismatched immutable fields, validation errors)
 - `helm template` to inspect rendered YAML before applying
 - `aws ... --dry-run` for IAM/EC2 permission probing
-- **Always verify the plan diff is exactly what you intend before applying** — and explicitly note unrelated drift if present (e.g., yesterday's `aws_ecr_replication_configuration` ghost destroy)
+- **Always verify the plan diff is exactly what you intend before applying** — and explicitly note unrelated drift if present (e.g., a ghost destroy of an unrelated resource that appeared in the plan)
 
 ## Show evidence inline
 
 Quote command output verbatim. Don't paraphrase. The user should be able to re-run and get the same answer.
 
 ```bash
-$ kubectl get pods -A | grep postgres-0 | wc -l
-79
+$ kubectl get pods -n <ns> --no-headers | grep -vc Running
+0
 ```
 
-is better than "I verified all 79 projects have postgres-0".
+is better than "I verified every pod in the namespace is Running".
 
 ## IaC-first; never bypass
 
@@ -165,4 +165,4 @@ Before any destructive action:
 
 This skill is **not yet TDD-tested** with subagent pressure scenarios per `superpowers:writing-skills`. If you observe rationalizations or loopholes during use, refine via the REFACTOR pattern: capture the rationalization verbatim → add explicit counter to the table above → re-test.
 
-Patterns codified here come from a 2026-05-28 production-incident response session in which the assistant repeatedly missed constraints (Nitro ENI+EBS limit, subnet-IP exhaustion mode discriminator, `postgres-*` glob vs `postgres-0` filter, EBS-attach validation collision on StatefulSet rollingUpdate field, etc.) that pre-flight verification would have caught.
+Patterns codified here come from a production-incident response session in which the assistant repeatedly missed constraints — an instance-type attachment limit, a two-mode failure with opposite fixes, a glob-vs-exact filter mismatch, an immutable-field validation error on a rolling update — that pre-flight verification would have caught.
