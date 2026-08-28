@@ -1,0 +1,10 @@
+Vendored, unmodified, from the "superpowers" plugin by Jesse Vincent (obra),
+version 6.3.0, as distributed through the claude-plugins-official marketplace.
+
+Upstream: https://github.com/obra/superpowers
+License:  MIT — see LICENSE in this directory.
+
+Only skills/, README.md and LICENSE are included; hooks, tests and packaging
+files are not. This is a reading snapshot so the workflow document can be
+followed without installing anything. To USE the skills, install the plugin
+from the marketplace (`/plugin`) so you receive updates.
